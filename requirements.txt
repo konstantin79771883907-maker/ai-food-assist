@@ -1,0 +1,16 @@
+# Основные зависимости для Telegram-бота
+python-telegram-bot==20.7
+python-dotenv==1.0.0
+requests==2.31.0
+
+# Для работы с базой данных
+#sqlite3  # Встроен в Python
+
+# Логирование
+#logging  # Встроен в Python
+
+# Асинхронность
+#asyncio  # Встроен в Python
+
+# Типизация
+#typing  # Встроен в Python
