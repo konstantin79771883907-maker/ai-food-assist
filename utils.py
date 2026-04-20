@@ -215,45 +215,60 @@ def format_user_settings(settings: Dict[str, Any]) -> str:
     else:
         formatted += "Нет исключений\n"
     
-    # Цели
+    # Цели - преобразуем коды в русские названия
     goals = settings.get('goals', [])
     goal_names = {
-        'weight_loss': 'похудение',
-        'muscle_gain': 'набор мышечной массы',
-        'weight_maintenance': 'поддержание веса',
-        'health': 'здоровье',
-        'budget': 'экономия',
-        'quick_meals': 'быстрое приготовление'
+        'weight_loss': '📉 Похудение',
+        'muscle_gain': '📈 Набор мышечной массы',
+        'weight_maintenance': '⚖️ Поддержание веса',
+        'health': '💪 Здоровье',
+        'budget': '💰 Экономия',
+        'quick_meals': '⏰ Быстрое приготовление'
     }
     readable_goals = [goal_names.get(goal, goal) for goal in goals]
     formatted += f"\n*🎯 Цели*: {', '.join(readable_goals) if goals else 'не указаны'}\n"
     
-    # Уровень
+    # Уровень - преобразуем код в русское название
     level = settings.get('cooking_level', 'не указан')
     level_names = {
-        'beginner': 'новичок',
-        'intermediate': 'средний',
-        'expert': 'профессионал'
+        'beginner': '👶 Новичок',
+        'intermediate': '👨‍🍳 Средний',
+        'expert': '👨‍🍳‍♂️ Профессионал'
     }
     readable_level = level_names.get(level, level)
-    formatted += f"*👨‍🍳 Уровень*: {readable_level}\n"
+    formatted += f"*👨‍🍳 Уровень готовки*: {readable_level}\n"
     
-    # Оборудование
+    # Оборудование - преобразуем коды в русские названия
     equipment = settings.get('equipment', [])
-    formatted += f"*🍳 Оборудование*: {', '.join(equipment[:5])}"  # Показываем максимум 5
-    if len(equipment) > 5:
-        formatted += f" и ещё {len(equipment) - 5}..."
+    equipment_names = {
+        'gas_stove': '🔥 Газовая плита',
+        'electric_stove': '🔥 Электроплита',
+        'oven': '🍞 Духовка',
+        'microwave': '💨 Микроволновка',
+        'pan': '🍳 Сковорода',
+        'pot': '🥄 Кастрюля',
+        'slow_cooker': '🥄 Медленная варка',
+        'air_fryer': '💨 Электрофритюрница',
+        'blender': '🌀 Блендер',
+        'meat_grinder': '🔪 Мясорубка',
+        'steamer': '🧺 Пароварка',
+        'tongs': '🥄 Щипцы'
+    }
+    readable_equipment = [equipment_names.get(eq, eq) for eq in equipment]
+    formatted += f"*🍳 Оборудование*: {', '.join(readable_equipment[:5])}"  # Показываем максимум 5
+    if len(readable_equipment) > 5:
+        formatted += f" и ещё {len(readable_equipment) - 5}..."
     formatted += "\n"
     
-    # Предпочтения
+    # Предпочтения - преобразуем коды в русские названия
     preferences = settings.get('meal_preferences', [])
     pref_names = {
-        'spicy': 'острое',
-        'comfort_food': 'домашняя еда',
-        'quick': 'быстрое',
-        'healthy': 'здоровое',
-        'exotic': 'необычное',
-        'sweet': 'сладкое'
+        'spicy': '🌶️ Острое',
+        'comfort_food': '🏠 Домашняя еда',
+        'quick': '⏱️ Быстрое',
+        'healthy': '🥗 Здоровое',
+        'exotic': '🍔 Необычное',
+        'sweet': '🍰 Сладкое'
     }
     readable_prefs = [pref_names.get(pref, pref) for pref in preferences]
     formatted += f"*❤️ Предпочтения*: {', '.join(readable_prefs) if preferences else 'не указаны'}\n"
