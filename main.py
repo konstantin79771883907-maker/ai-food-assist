@@ -52,14 +52,6 @@ callback_handler.setFormatter(logging.Formatter('%(asctime)s - %(message)s'))
 callback_logger.addHandler(callback_handler)
 
 # Глобальный обработчик исключений
-def handle_exception(exc_type, exc_value, exc_traceback):
-    error_logger.error("Необработанное исключение", exc_info=(exc_type, exc_value, exc_traceback))
-    
-sys.excepthook = handle_exception
-
-
-
-# Глобальный обработчик исключений
 def global_exception_handler(exc_type, exc_value, exc_traceback):
     error_logger.error(
         "Необработанное исключение",
@@ -87,6 +79,7 @@ from keyboards import keyboard_manager
 from gpt_integration import gpt_service
 from user_manager import user_manager
 from utils import send_slowly, validate_products_list, format_user_settings
+from memory_manager import recipe_memory_manager, dialogue_memory_manager
 
 BOT_TOKEN = config.TELEGRAM_BOT_TOKEN
 
